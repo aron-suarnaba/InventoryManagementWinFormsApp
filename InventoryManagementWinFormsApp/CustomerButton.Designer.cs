@@ -33,6 +33,8 @@
             // 
             // CustomerButton
             // 
+            this.MouseLeave += new System.EventHandler(this.CustomerButton_MouseLeave);
+            this.MouseHover += new System.EventHandler(this.CustomerButton_MouseHover);
             ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
             this.ResumeLayout(false);
 

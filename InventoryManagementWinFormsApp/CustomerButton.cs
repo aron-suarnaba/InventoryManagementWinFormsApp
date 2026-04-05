@@ -14,29 +14,41 @@ namespace InventoryManagementWinFormsApp
     {
         public CustomerButton()
         {
-            this.SizeMode = PictureBoxSizeMode.Zoom;
+            InitializeComponent();
         }
 
-        public Image ImageNormal { get; set; }
-        public Image ImageHover { get; set; }
+        private Image NormalImage;
+        private Image HoverImage;
+        public Image ImageNormal
+        {
+            get { return NormalImage; }
+            set { NormalImage = value; }
+        }
+
+        public Image ImageHover 
+        { 
+            get{ return HoverImage; }
+            set{ HoverImage = value; } 
+        }
 
         protected override void OnMouseEnter(EventArgs e)
         {
-            base.OnMouseEnter(e); // Notify other subscribers
-            if (ImageHover != null)
-            {
-                this.Image = ImageHover;
-            }
+
         }
 
         protected override void OnMouseLeave(EventArgs e)
         {
-            base.OnMouseLeave(e); 
-            if (ImageNormal != null)
-            {
-                this.Image = ImageNormal;
-            }
+
         }
-        
+
+        private void CustomerButton_MouseHover(object sender, EventArgs e)
+        {
+            this.Image = HoverImage;
+        }
+
+        private void CustomerButton_MouseLeave(object sender, EventArgs e)
+        {
+            this.Image = NormalImage;
+        }
     }
 }
